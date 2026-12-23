@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Maker</title>
+
+<script src="https://js.puter.com/v2/"></script>
+
+<style>
+body {
+    background: #0d1020;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+h1 { color: #a78bfa; }
+textarea {
+    width: 100%;
+    height: 140px;
+    box-sizing: border-box;
+    padding: 15px;
+    background: #20263b;
+    color: white;
+    border: 1px solid #8055ff;
+    border-radius: 12px;
+    font-size: 16px;
+}
+button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 15px;
+    background: #8055ff;
+    color: white;
+    border: 0;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+}
+#status {
+    margin-top: 20px;
+    color: #c4b5fd;
+}
+img {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>✨ AI Image Generator</h1>
+<p>अपनी कहानी का दृश्य लिखिए</p>
+
+<textarea id="prompt"
+placeholder="एक लड़का रात में डरावने जंगल में खड़ा है..."></textarea>
+
+<button id="btn" onclick="generateImage()">
+✨ Generate AI Image
+</button>
+
+<div id="status"></div>
+<div id="result"></div>
+
+<script>
+async function generateImage() {
+
+    const prompt = document.getElementById("prompt").value.trim();
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+    const btn = document.getElementById("btn");
+
+    if (!prompt) {
+        status.innerText = "पहले कहानी लिखिए!";
+        return;
+    }
+
+    btn.disabled = true;
+    status.innerText = "फोटो तैयार हो रही है...";
+    result.innerHTML = "";
+
+    try {
+        const image = await puter.ai.txt2img(prompt, true);
+        result.appendChild(image);
+        status.innerText = "टेस्ट इमेज तैयार है!";
+
+    } catch (error) {
+        status.innerText = "Error: " + error.message;
+    }
+
+    btn.disabled = false;
+}
+
+</script>
+</body>
+</html>
